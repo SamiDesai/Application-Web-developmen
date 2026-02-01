@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Hives - Residence Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+  --ivory: #f8f5f0;
+  --beige: #e9e4da;
+  --forest-green: #014034;
+  --navy-blue: #0c2340;
+  --gold: #c5a572;
+  --light-gold: #e8d9bd;
+  --dark-gold: #a68a5b;
+  --charcoal: #3d3d3d;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --pending: #ff9800;
+  --in-progress: #2196f3;
+  --resolved: #607d8b;
+  --paid: #4caf50;
+  --unpaid: #f44336;
+  --danger: #dc3545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #f0f2f5, #e4e7eb);
+  color: var(--navy-blue);
+  line-height: 1.6;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 90px; /* ADDED: Global padding for the fixed nav bar */
+}
+
+.content-wrapper {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  max-width: 800px;
+  margin: 0 auto; /* Centers the content box */
+  background: var(--ivory);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  width: 100%;
+}
+
+/* Header and Navigation */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--light-gold);
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--forest-green);
+  letter-spacing: 1px;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  color: var(--navy-blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--gold);
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Cards and Containers */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(197, 165, 114, 0.15);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.1);
+}
+
+.card-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--forest-green);
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--forest-green);
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+p {
+  color: var(--navy-blue);
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+/* Ensure p tags inside new detail cards don't have bottom margin */
+.detail-item p,
+.detail-card p {
+  margin-bottom: 0;
+}
+
+/* Buttons and Inputs */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: none;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--forest-green);
+  color: var(--ivory);
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(1, 64, 52, 0.15);
+}
+
+.btn-primary:hover {
+  background: #013329;
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: var(--gold);
+  color: var(--navy-blue);
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: var(--dark-gold);
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-outline-gold {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.btn-outline-gold:hover {
+  background: var(--light-gold);
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 5px;
+}
+
+.btn-icon:hover {
+  color: var(--forest-green);
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(12, 35, 64, 0.15);
+  border-radius: 10px;
+  background: var(--ivory);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+}
+
+/* Dashboard Specific */
+.rent-card {
+  background: linear-gradient(135deg, var(--forest-green), #002c23);
+  color: var(--ivory);
+}
+
+.rent-card .card-title {
+  color: var(--gold);
+}
+
+.rent-amount {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.rent-progress-container {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  height: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.rent-progress-bar {
+  height: 100%;
+  background-color: var(--gold);
+  border-radius: 20px;
+  width: 0%; /* Will be set by JS */
+  transition: width 0.5s ease-in-out;
+}
+
+.rent-due-text {
+  font-size: 0.9rem;
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+/* Complaint & Notification Items */
+.complaint-item {
+  padding: 15px;
+  margin-bottom: 15px;
+  background: var(--ivory);
+  border-radius: 10px;
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.complaint-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.complaint-date {
+  color: var(--dark-gold);
+  font-size: 0.9rem;
+}
+
+.notification-item {
+  display: flex;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.08);
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--light-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+  color: var(--dark-gold);
+}
+
+.notification-content {
+  flex-grow: 1;
+}
+
+.notification-time {
+  color: var(--dark-gold);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+/* Status Tags */
+.status-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tag-pending { 
+  background: rgba(255, 152, 0, 0.2); 
+  color: #ff9800; 
+}
+
+.tag-in-progress { 
+  background: rgba(33, 150, 243, 0.2); 
+  color: #2196f3; 
+}
+
+.tag-resolved { 
+  background: rgba(96, 125, 139, 0.2); 
+  color: #607d8b; 
+}
+
+.tag-paid { 
+  background: rgba(76, 175, 80, 0.15); 
+  color: var(--paid); 
+}
+
+.tag-unpaid { 
+  background: rgba(244, 67, 54, 0.15); 
+  color: var(--unpaid); 
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ivory); 
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid var(--beige);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.nav-item {
+  text-align: center;
+  color: var(--navy-blue);
+  font-size: 0.8rem;
+  opacity: 0.6;
+  flex: 1;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: var(--forest-green);
+  opacity: 1;
+}
+
+.nav-item i {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+/* Screen Transitions */
+.screen {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Tabs styling */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.1);
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 15px;
+  cursor: pointer;
+  position: relative;
+  color: var(--navy-blue);
+  opacity: 0.7;
+  flex: 1;
+  text-align: center;
+}
+
+.tab.active {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+
+.payment-content {
+  display: none;
+}
+
+.payment-content.active {
+  display: block;
+}
+
+/* Payment Screen Specific */
+#payment .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.qr-code-container {
+  text-align: center;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-code-container img {
+  max-width: 200px;
+  width: 100%;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+#payment .input-group {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#payment .input-group label {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.screenshot-upload-area {
+  border: 2px dashed var(--beige);
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--ivory);
+  width: 100%;
+  max-width: 300px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.screenshot-upload-area:hover {
+  border-color: var(--gold);
+  background: rgba(197, 165, 114, 0.05);
+}
+
+.screenshot-upload-area i {
+  font-size: 2rem;
+  color: var(--dark-gold);
+  margin-bottom: 10px;
+}
+
+.screenshot-preview {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 15px;
+  display: none;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.submit-proof-btn {
+  margin-top: 15px;
+  max-width: 300px;
+  width: 100%;
+}
+
+/* Screen Header with Back Button */
+.screen-header-with-back {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.screen-header-with-back h1 {
+  margin-bottom: 0;
+  margin-left: 10px; /* spacing after back button */
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.back-button:hover {
+  background: var(--light-gold);
+}
+
+/* Profile Screen */
+.profile-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--forest-green), var(--gold));
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#profile .detail-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(197, 165, 114, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+#profile .detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--forest-green), var(--gold));
+}
+
+#profile .detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+#profile .detail-title {
+  font-weight: 700;
+  color: var(--forest-green);
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--light-gold);
+}
+
+#profile .detail-title i {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+/* Profile Details Grid Layout */
+.profile-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Detail Item Layout */
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.detail-item:hover {
+  background: rgba(248, 245, 240, 0.5);
+  border-radius: 8px;
+  padding: 12px 10px;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--navy-blue);
+  flex: 1;
+  font-size: 0.92rem;
+}
+
+.detail-value {
+  font-weight: 700;
+  color: var(--forest-green);
+  text-align: right;
+  flex: 1;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Residence Basic Info */
+.residence-basic-info {
+  margin-top: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--beige), var(--ivory));
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 165, 114, 0.3);
+}
+
+.residence-basic-info p {
+  margin: 8px 0;
+  color: var(--navy-blue);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.residence-basic-info i {
+  color: var(--gold);
+  width: 16px;
+  text-align: center;
+}
+
+/* Image Upload */
+.image-upload {
+  border: 2px dashed rgba(12, 35, 64, 0.15);
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: var(--ivory);
+}
+
+.image-upload:hover {
+  border-color: var(--gold);
+  background: rgba(197, 165, 114, 0.05);
+}
+
+.image-upload i {
+  font-size: 2rem;
+  color: var(--dark-gold);
+  margin-bottom: 10px;
+}
+
+/* Aadhaar Preview Section */
+.aadhar-preview-section {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.photo-preview {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 2px solid var(--gold);
+  position: relative;
+}
+
+.photo-preview.aadhar-preview {
+  width: 220px;
+  height: 140px;
+  border-radius: 12px;
+  margin: 0 auto 20px;
+  border: 2px dashed var(--gold);
+  background: var(--ivory);
+}
+
+.photo-preview.aadhar-preview:hover {
+  border-color: var(--forest-green);
+  background: var(--beige);
+}
+
+.photo-preview i {
+  font-size: 3rem;
+  color: var(--dark-gold);
+}
+
+.photo-preview.aadhar-preview i {
+  font-size: 2.5rem;
+}
+
+.aadhar-help-text {
+  font-size: 0.85rem;
+  color: var(--navy-blue);
+  opacity: 0.7;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Payment History Section */
+.payment-section {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid rgba(12, 35, 64, 0.1);
+  position: relative;
+}
+
+.payment-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.payment-section-title {
+  color: var(--forest-green);
+  margin-bottom: 25px;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 5px solid var(--gold);
+  background: linear-gradient(135deg, var(--ivory), var(--beige));
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+.payment-section-title i {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+/* Enhanced Table Styles */
+.table-container {
+  overflow-x: auto;
+  border-radius: 15px;
+  border: 1px solid rgba(12, 35, 64, 0.1);
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 15px;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.payment-table th {
+  background: linear-gradient(135deg, var(--forest-green), #013329);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 18px 15px;
+  text-align: left;
+  border: none;
+  position: relative;
+}
+
+.payment-table th:first-child {
+  border-top-left-radius: 14px;
+}
+
+.payment-table th:last-child {
+  border-top-right-radius: 14px;
+}
+
+.payment-table th::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 60%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.payment-table th:last-child::after {
+  display: none;
+}
+
+.payment-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.1);
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+.payment-table tr:last-child td {
+  border-bottom: none;
+}
+
+.payment-table tr:hover {
+  background: linear-gradient(90deg, rgba(248, 245, 240, 0.6), rgba(233, 228, 218, 0.4));
+}
+
+.payment-table tr:nth-child(even) {
+  background: rgba(248, 245, 240, 0.3);
+}
+
+.payment-table tr:nth-child(even):hover {
+  background: linear-gradient(90deg, rgba(248, 245, 240, 0.8), rgba(233, 228, 218, 0.6));
+}
+
+/* Payment Method Styles */
+.payment-method-cash {
+  color: var(--forest-green);
+  font-weight: 700;
+  background: rgba(76, 175, 80, 0.15);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.payment-method-upi {
+  color: var(--gold);
+  font-weight: 700;
+  background: rgba(197, 165, 114, 0.15);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(197, 165, 114, 0.3);
+}
+
+/* No Payments Message */
+.no-payments {
+  text-align: center;
+  padding: 40px;
+  color: var(--navy-blue);
+  opacity: 0.7;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.no-payments i {
+  margin-right: 10px;
+  color: var(--gold);
+}
+
+/* ===========================================
+ HISTORY SCREEN STYLES (Clean Layout + Old Money)
+=========================================== */
+
+/* Header */
+#history .screen-header-with-back h1 {
+  font-family: "Playfair Display", serif;
+  color: var(--forest-green);
+  font-size: 1.3rem;
+}
+
+#history .back-button {
+  color: var(--forest-green);
+  border-color: var(--gold);
+}
+
+#history .back-button:hover {
+  background: var(--light-gold);
+}
+
+/* Booking Summary Card */
+.booking-summary-card {
+  background: white;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.booking-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--light-gold);
+  padding-bottom: 12px;
+}
+
+.icon-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.booking-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--forest-green);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.icon-title strong {
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  color: var(--forest-green);
+  font-weight: 600;
+}
+
+.view-details-link {
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.view-details-link:hover {
+  color: var(--dark-gold);
+}
+
+.booking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.b-label {
+  color: var(--navy-blue);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.b-value {
+  font-weight: 600;
+  color: var(--forest-green);
+  font-family: "Inter", sans-serif;
+}
+
+/* Month Sections */
+.month-section {
+  margin-bottom: 30px;
+}
+
+.month-header {
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+}
+
+.month-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--forest-green);
+}
+
+/* Transaction Card Style - Following Screenshot Layout */
+.transaction-card {
+  background: white;
+  border: 1px solid var(--gold); /* Old Money border */
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.transaction-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Date Icon Box (Left) */
+.date-icon-box {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-green);
+  line-height: 1;
+  flex-shrink: 0;
+  background-color: var(--ivory);
+}
+
+.d-day {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.d-month {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* Details (Middle) */
+.trans-details {
+  flex-grow: 1;
+}
+
+.trans-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--navy-blue);
+  margin-bottom: 3px;
+}
+
+.trans-id {
+  font-size: 0.75rem;
+  color: var(--charcoal);
+  opacity: 0.7;
+}
+
+/* Amount & Action (Right) */
+.trans-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trans-amount {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--forest-green);
+  white-space: nowrap;
+}
+
+.btn-download {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.btn-download:hover {
+  background: var(--light-gold);
+  color: var(--forest-green);
+}
+
+/* =========================================== */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+  
+  .detail-value {
+    text-align: left;
+    justify-content: flex-start;
+  }
+  
+  .payment-section-title {
+    font-size: 1.2rem;
+    padding: 12px 15px;
+  }
+  
+  .residence-basic-info {
+    padding: 15px;
+  }
+  
+  .residence-basic-info p {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  #profile .detail-card {
+    padding: 20px 15px;
+  }
+  
+  #profile .detail-title {
+    font-size: 1.1rem;
+  }
+  
+  .photo-preview.aadhar-preview {
+    width: 180px;
+    height: 120px;
+  }
+  
+  .payment-table {
+    min-width: 500px;
+  }
+  
+  .table-container {
+    border-radius: 10px;
+  }
+  
+  .history-row {
+    flex-wrap: wrap;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="content-wrapper">
+
+      <!-- App Header -->
+      <div class="app-header">
+        <div class="logo">Cozy Hives</div>
+        <button class="nav-icon" onclick="showScreen('notifications')">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+      </div>
+
+      <!-- Dashboard Screen -->
+      <div class="screen active" id="dashboard">
+        <h1>Your Dashboard</h1>
+        <div class="card rent-card">
+          <div class="card-title">Payment Portal</div>
+          <div class="rent-amount">₹12,500</div>
+          <button class="btn btn-accent" onclick="showScreen('payment')">Quick Pay</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Maintenance Requests</div>
+          </div>
+          <div class="complaint-item">
+            <div class="complaint-header">
+                <strong>AC Not Cooling</strong>
+                <div class="status-tag tag-pending">Pending</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showScreen('complaint')">New Request</button>
+        </div>
+      </div>
+      
+      <!-- Payment Screen -->
+      <div class="screen" id="payment">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')"><i class="fas fa-chevron-left"></i></button>
+            <h1>Make a Payment</h1>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="switchPaymentType('rent', this)">Monthly Rent</div>
+            <div class="tab" onclick="switchPaymentType('food', this)">Food Expenses</div>
+            <div class="tab" id="temp-expenses-tab" style="display: none;" onclick="switchPaymentType('temp', this)">Other Dues</div>
+        </div>
+
+        <div id="payment-content-rent" class="payment-content active">
+            <div class="card">
+                <div class="qr-code-container">
+                    <p>Scan the QR code with your preferred UPI app.</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=cozyhives@paymentbank%26pn=Cozy%20Hives" alt="UPI QR Code" id="payment-qr-code-rent">
+                    <strong id="payment-upi-id-rent">cozyhives@paymentbank</strong>
+                </div>
+                <div class="input-group">
+                    <label>Upload Payment Screenshot</label>
+                    <div class="screenshot-upload-area" onclick="this.nextElementSibling.click();">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>Click to upload</div>
+                    </div>
+                    <input type="file" class="screenshot-input" accept="image/*" style="display: none;">
+                    <img class="screenshot-preview" src="#" alt="Screenshot Preview" style="display: none; max-width: 100%; border-radius: 8px; margin-top: 15px; max-height: 200px; object-fit: contain;"/>
+                </div>
+                <button class="btn btn-primary submit-proof-btn" disabled>Submit Proof</button>
+            </div>
+        </div>
+        
+        <div id="payment-content-food" class="payment-content">
+             <div class="card">
+                <div class="qr-code-container">
+                    <p>Scan the QR code for food expenses.</p>
+                    <img src="https://placehold.co/200x200/png?text=Food+QR" alt="Food UPI QR Code" id="payment-qr-code-food">
+                    <strong id="payment-upi-id-food">food@cozyhives</strong>
+                </div>
+                <div class="input-group">
+                    <label>Upload Payment Screenshot</label>
+                    <div class="screenshot-upload-area" onclick="this.nextElementSibling.click();">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>Click to upload</div>
+                    </div>
+                    <input type="file" class="screenshot-input" accept="image/*" style="display: none;">
+                    <img class="screenshot-preview" src="#" alt="Screenshot Preview" style="display: none; max-width: 100%; border-radius: 8px; margin-top: 15px; max-height: 200px; object-fit: contain;"/>
+                </div>
+                <button class="btn btn-primary submit-proof-btn" disabled>Submit Proof</button>
+            </div>
+        </div>
+
+        <div id="payment-content-temp" class="payment-content">
+            <!-- This section will be populated dynamically by JavaScript -->
+        </div>
+      </div>
+
+      <!-- NEW HISTORY SCREEN (Cleaned Up) -->
+      <div class="screen" id="history">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')"><i class="fas fa-chevron-left"></i></button>
+            <h1>Payment and contract details</h1>
+        </div>
+
+        <!-- Booking Details Box (Cleaned) -->
+        <div class="card booking-summary-card">
+            <div class="booking-summary-header">
+                <div class="icon-title">
+                    <div class="booking-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <strong>Booking Details</strong>
+                </div>
+                <span class="view-details-link" onclick="showScreen('profile')">View details <i class="fas fa-chevron-right"></i></span>
+            </div>
+            <!-- Removed 'Charged Till Date' -->
+            <div class="booking-row">
+                <span class="b-label">Tenure</span>
+                <span class="b-value">01 Sep '23 - 31 Aug '24</span>
+            </div>
+        </div>
+        
+        <!-- Removed Ledger/Payment Plan Toggle & Stats Row -->
+
+        <!-- Month: August 2024 -->
+        <div class="month-section">
+            <div class="month-header">
+                <!-- Removed 'Paid' status -->
+                <span class="month-name">August 2024</span>
+            </div>
+            
+            <!-- Item 1: Rent -->
+            <div class="transaction-card">
+                <div class="date-icon-box">
+                    <span class="d-day">05</span>
+                    <span class="d-month">AUG</span>
+                </div>
+                <div class="trans-details">
+                    <div class="trans-title">Rent Payment</div>
+                    <div class="trans-id">TXN8839201</div>
+                </div>
+                <div class="trans-right">
+                    <div class="trans-amount">₹12,500</div>
+                    <button class="btn-download"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+
+            <!-- Item 2: Food -->
+            <div class="transaction-card">
+                <div class="date-icon-box">
+                    <span class="d-day">05</span>
+                    <span class="d-month">AUG</span>
+                </div>
+                <div class="trans-details">
+                    <div class="trans-title">Food Charges</div>
+                    <div class="trans-id">TXN8839202</div>
+                </div>
+                <div class="trans-right">
+                    <div class="trans-amount">₹4,000</div>
+                    <button class="btn-download"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Month: July 2024 -->
+        <div class="month-section">
+            <div class="month-header">
+                <span class="month-name">July 2024</span>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="transaction-card">
+                <div class="date-icon-box">
+                    <span class="d-day">02</span>
+                    <span class="d-month">JUL</span>
+                </div>
+                <div class="trans-details">
+                    <div class="trans-title">Rent Payment</div>
+                    <div class="trans-id">TXN7720192</div>
+                </div>
+                <div class="trans-right">
+                    <div class="trans-amount">₹12,500</div>
+                    <button class="btn-download"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="transaction-card">
+                <div class="date-icon-box">
+                    <span class="d-day">02</span>
+                    <span class="d-month">JUL</span>
+                </div>
+                <div class="trans-details">
+                    <div class="trans-title">Other Dues</div>
+                    <div class="trans-id">Maintenance</div>
+                </div>
+                <div class="trans-right">
+                    <div class="trans-amount">₹500</div>
+                    <button class="btn-download"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- Complaint Form Screen -->
+      <div class="screen" id="complaint">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')">&lt;</button>
+            <h1>Submit Request</h1>
+        </div>
+        <div class="card">
+          <div class="input-group">
+            <label for="complaint-title">Title</label>
+            <input id="complaint-title" placeholder="Brief description of the issue" type="text"/>
+          </div>
+          <div class="input-group">
+            <label for="complaint-description">Description</label>
+            <textarea id="complaint-description" placeholder="Please describe the issue in detail" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary">Submit Request</button>
+        </div>
+      </div>
+      
+      <!-- Complaint Tracking Screen -->
+      <div class="screen" id="tracking">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')">&lt;</button>
+            <h1>Request Tracking</h1>
+        </div>
+        <div class="card">
+          <div class="complaint-item">
+            <div class="complaint-header">
+              <div><strong>AC Not Cooling</strong></div>
+              <div class="status-tag tag-pending">Pending</div>
+            </div>
+            <div class="complaint-date">Submitted: Aug 18, 2024</div>
+          </div>
+          <div class="complaint-item">
+            <div class="complaint-header">
+              <div><strong>Kitchen Sink Leak</strong></div>
+              <div class="status-tag tag-in-progress">In Progress</div>
+            </div>
+            <div class="complaint-date">Submitted: Aug 15, 2024</div>
+          </div>
+          <div class="complaint-item">
+            <div class="complaint-header">
+              <div><strong>Balcony Door Stuck</strong></div>
+              <div class="status-tag tag-resolved">Resolved</div>
+            </div>
+            <div class="complaint-date">Submitted: Aug 5, 2024</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Notification Center -->
+      <div class="screen" id="notifications">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')">&lt;</button>
+            <h1>Notifications</h1>
+        </div>
+        <div class="card">
+          <div class="notification-item">
+            <div class="notification-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="notification-content">
+              <div><strong>Rent Reminder</strong></div>
+              <div>Your rent payment is due in 5 days</div>
+              <div class="notification-time">Today at 10:30 AM</div>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="notification-icon"><i class="fas fa-tools"></i></div>
+            <div class="notification-content">
+              <div><strong>Maintenance Update</strong></div>
+              <div>Your AC repair request has been assigned to a technician</div>
+              <div class="notification-time">Yesterday at 2:15 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Profile Screen -->
+      <div class="screen" id="profile">
+        <div class="screen-header-with-back">
+            <button class="back-button" onclick="showScreen('dashboard')">&lt;</button>
+            <h1>My Profile</h1>
+        </div>
+        
+        <!-- Main Information Card -->
+        <div class="card">
+            <!-- Profile Header Section -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2>Alexandra Morgan</h2>
+                <div class="residence-basic-info">
+                    <p><i class="fa-solid fa-building"></i> <span>The Wellington</span></p>
+                    <p><i class="fa-solid fa-door-open"></i> Room <span>Penthouse A</span></p>
+                    <p><i class="fa-solid fa-calendar"></i> Contract: <span>Feb 15, 2024</span> to <span>Jan 14, 2025</span></p>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="profile-details-grid">
+                <!-- Contact Information -->
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fa-solid fa-address-card"></i>
+                        Contact Information
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Phone Number:</span>
+                        <span class="detail-value">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Alternate Phone:</span>
+                        <span class="detail-value" style="opacity: 0.6; font-style: italic;">Not provided</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">alex.m@example.com</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Permanent Address:</span>
+                        <span class="detail-value">123 Main St, Anytown, USA</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Aadhaar Card Number:</span>
+                        <span class="detail-value">XXXX-XXXX-4321</span>
+                    </div>
+                </div>
+
+                <!-- Occupation Details -->
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Occupation Details
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Occupation:</span>
+                        <span class="detail-value">Working Professional</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Company Name:</span>
+                        <span class="detail-value">Tech Solutions Inc.</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date of Birth:</span>
+                        <span class="detail-value">Oct 20, 1995</span>
+                    </div>
+                </div>
+
+                <!-- Financial Information -->
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        Financial Information
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Monthly Rent:</span>
+                        <span class="detail-value">₹12,500</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Food Expenses:</span>
+                        <span class="detail-value">₹4,000</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Security Deposit:</span>
+                        <span class="detail-value">₹25,000</span>
+                    </div>
+                </div>
+
+                <!-- Aadhaar Card Section -->
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fa-solid fa-id-card"></i>
+                        Aadhaar Card
+                    </div>
+                    <div class="aadhar-preview-section">
+                        <div class="photo-preview aadhar-preview">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <p class="aadhar-help-text">Aadhaar card document preview</p>
+                        <button class="btn btn-small btn-outline-gold" onclick="alert('Download started (mock).')">
+                            <i class="fa-solid fa-download"></i> Download Aadhaar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="profile-logout" style="display: none;">
+            <button class="btn btn-primary" style="background-color: var(--danger);">Logout</button>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-target="dashboard">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-target="history">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>History</span>
+      </div>
+      <div class="nav-item" data-target="complaint">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>New Request</span>
+      </div>
+      <div class="nav-item" data-target="tracking">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Complaints</span>
+      </div>
+      <div class="nav-item" data-target="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </div>
+    </nav>
+  </div>
+<script>
+function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId)?.classList.add('active');
+      
+      // Special logic for profile screen to show all parts
+      if (screenId === 'profile') {
+          document.getElementById('profile-payments')?.classList.add('active');
+          document.getElementById('profile-logout')?.classList.add('active');
+      }
+      
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        const target = item.getAttribute('data-target');
+        // Keep active state for the clicked item
+        if (target === screenId) {
+            item.classList.add('active');
+        }
+      });
+    }
+
+    function switchPaymentType(type, tabElement) {
+        document.querySelectorAll('#payment .tabs .tab').forEach(t => t.classList.remove('active'));
+        tabElement.classList.add('active');
+        document.querySelectorAll('.payment-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(`payment-content-${type}`).classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const target = this.getAttribute('data-target');
+        showScreen(target);
+      });
+    });
+    
+    function setupScreenshotListeners() {
+        document.querySelectorAll('.screenshot-input').forEach(input => {
+            if (input.dataset.listenerAttached) return;
+            input.dataset.listenerAttached = true;
+            input.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    const parentElement = this.closest('.card, .payment-content'); 
+                    const preview = parentElement.querySelector('.screenshot-preview');
+                    const submitBtn = parentElement.querySelector('.submit-proof-btn');
+                    
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                        if(submitBtn) submitBtn.disabled = false;
+                    }
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+        });
+    }
+
+    function setupSubmitListeners() {
+        document.querySelectorAll('.submit-proof-btn').forEach(btn => {
+            if (btn.dataset.listenerAttached) return;
+            btn.dataset.listenerAttached = true;
+            btn.addEventListener('click', function() {
+                const parentElement = this.closest('.card, .payment-content');
+                const input = parentElement.querySelector('.screenshot-input');
+                const preview = parentElement.querySelector('.screenshot-preview');
+                alert('Payment proof submitted for verification!');
+                
+                if(input) input.value = '';
+                if(preview) preview.style.display = 'none';
+                this.disabled = true;
+                showScreen('dashboard');
+            });
+        });
+    }
+    
+    const mockAdminData = {
+        temporaryExpenses: [
+            { 
+                id: 'temp1', 
+                name: 'Diwali Party Contribution', 
+                amount: 500, 
+                startDate: '2025-09-01', 
+                endDate: '2025-10-31', 
+                qrCodeUrl: 'https://placehold.co/200x200/png?text=Diwali+QR', 
+                upiId: 'events@cozyhives' 
+            },
+            { 
+                id: 'temp2', 
+                name: 'Building Maintenance Fund', 
+                amount: 250, 
+                startDate: '2025-09-15', 
+                endDate: '2025-09-30', 
+                qrCodeUrl: 'https://placehold.co/200x200/png?text=Maint+QR', 
+                upiId: 'maintenance@cozyhives' 
+            }
+        ]
+    };
+
+    function populateTemporaryExpenses() {
+        const container = document.getElementById('payment-content-temp');
+        const tab = document.getElementById('temp-expenses-tab');
+        if (!container || !tab) return; 
+        
+        container.innerHTML = '';
+
+        const today = new Date('2025-09-20'); 
+        const activeExpenses = mockAdminData.temporaryExpenses.filter(expense => {
+            const startDate = new Date(expense.startDate);
+            const endDate = new Date(expense.endDate);
+            endDate.setHours(23, 59, 59, 999); 
+            return today >= startDate && today <= endDate;
+        });
+
+        if (activeExpenses.length > 0) {
+            if (activeExpenses.length === 1) {
+                tab.textContent = activeExpenses[0].name; 
+            } else {
+                tab.textContent = 'Other Dues'; 
+            }
+            tab.style.display = 'flex';
+            
+            activeExpenses.forEach(expense => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${expense.name} (₹${expense.amount})</h3>
+                    <div class="qr-code-container">
+                        <p>Scan the QR code for this expense.</p>
+                        <img src="${expense.qrCodeUrl}" alt="${expense.name} QR Code">
+                        <strong>${expense.upiId}</strong>
+                    </div>
+                    <div class="input-group">
+                        <label>Upload Payment Screenshot</label>
+                        <div class="screenshot-upload-area" onclick="this.nextElementSibling.click();">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>Click to upload</div>
+                        </div>
+                        <input type="file" class="screenshot-input" accept="image/*" style="display: none;">
+                        <img class="screenshot-preview" src="#" alt="Screenshot Preview" style="display: none; max-width: 100%; border-radius: 8px; margin-top: 15px; max-height: 200px; object-fit: contain;"/>
+                    </div>
+                    <button class="btn btn-primary submit-proof-btn" disabled>Submit Proof</button>
+                `;
+                container.appendChild(card);
+            });
+            setupScreenshotListeners();
+            setupSubmitListeners();
+        } else {
+            tab.style.display = 'none';
+        }
+    }
+
+    window.addEventListener('load', () => {
+        populateTemporaryExpenses();
+        setupScreenshotListeners();
+        setupSubmitListeners();
+    });
+    
+    window.showScreen = showScreen;
+    window.switchPaymentType = switchPaymentType;
+</script>
+  
+</body>
+</html>
